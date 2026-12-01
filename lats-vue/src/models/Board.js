@@ -27,22 +27,21 @@ export default class Board extends GridGraph {
         let secondStar = this.getTile(rowIndex, colIndex)
         if (secondStar.type === 'planet') {
             alert('You cannot connect a planet')
-            return
         }
-        if (this.firstStar === null) {
+        else if (this.firstStar === null) {
             this.firstStar = this.getTile(rowIndex, colIndex)
-            this.firstStar.selected = true
+        }
+        else if (this.firstStar === secondStar) {
+            this.firstStar = null
         } else if (this.firstStar.isNeighborOf(secondStar)) {
             try {
                 this.stateGraph.addEdge(this.fromTupleToId(this.firstStar.row, this.firstStar.col), this.fromTupleToId(rowIndex, colIndex))
             } catch (error) {
                 alert('You cannot connect the same stars twice. Choose another pair of stars.')
             }
-            this.firstStar.selected = false
             this.firstStar = null
         } else {
             alert('You can only connect neighboring stars.')
         }
     }
-
 }
