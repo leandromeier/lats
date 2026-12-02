@@ -33,6 +33,13 @@ console.log("current card" + game.currentCard().tiles.length )
     <div class="board"
       :style="{ aspectRatio: `${boardHeaderWidth} / ${boardHeaderHeight}` }"
     >
+
+    <CardComponent 
+    :currentCard="currentCard" 
+    :boardHeaderWidth="boardHeaderWidth" 
+    :boardHeaderHeight="boardHeaderHeight" />
+
+
     <svg class="current-card" :viewBox="`0 0 ${boardHeaderWidth} ${boardHeaderHeight}`"
       preserveAspectRatio="none" aria-hidden="true">
     <rect
@@ -60,13 +67,14 @@ console.log("current card" + game.currentCard().tiles.length )
         fill="white"
       />
     </svg>
+    </div>
+  
   <BoardComponent 
     :playerBoard="playerBoard"
     :numberOfCols="numberOfCols"
     :numberOfRows="numberOfRows"
     :celestialBodies="celestialBodies"
   />
-    </div>
 
   <footer>
     <br>

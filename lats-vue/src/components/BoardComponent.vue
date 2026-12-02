@@ -114,14 +114,6 @@ function cellPosition(row, col, numCols, numRows) {
   background: white;
 }
 
-.star.selected::before {
-  background: yellow;
-}
-
-.star.selected::after {
-  background: yellow;
-}
-
 .planet {
   font-size: 1.5em;
 }
