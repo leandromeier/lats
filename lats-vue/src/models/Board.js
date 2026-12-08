@@ -1,8 +1,8 @@
 import Graph from 'graphology';
-import CelestialBody from './CelestialBody.js'
-import GridGraph from './GridGraph.js'
+import Tile from './tiles.js'
+import GridBase from './GridBase.js'
 
-export default class Board extends GridGraph {
+export default class Board extends GridBase {
 
     constructor(numberOfRows = 11, numberOfCols = 10) {
         super(numberOfRows, numberOfCols)

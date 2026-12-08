@@ -3,17 +3,18 @@ import { ref, onMounted, onUnmounted, computed, reactive } from 'vue'
 import { useRouter } from 'vue-router'              
 import Game from '../models/Game.js'
 import BoardComponent from './BoardComponent.vue'
+import GridBaseComponent from './GridBaseComponent.vue'
+import GridBase from '@/models/GridBase.js'
 
 const router = useRouter()        
 
 const game = reactive(new Game())
 const boards = game.boards
 const playerBoard = boards[0] // default, but needs to be adapted in time
-const numberOfCols = boards[0].tiles[0].length
-const numberOfRows = boards[0].tiles.length
-const celestialBodies = ref(boards[0].tiles)
-const boardHeaderWidth = numberOfCols
-const boardHeaderHeight = 0.4 * numberOfRows
+// const numberOfCols = boards[0].tiles[0].length
+// const numberOfRows = boards[0].tiles.length
+const boardHeaderHeight = 0.4 * boards[0].tiles.length
+const boardHeaderWidth = boardHeaderHeight * 1.5
 const currentCard = computed(() => game.currentCard())
 
 console.log("current card" + game.currentCard().tiles.length )
@@ -30,51 +31,18 @@ console.log("current card" + game.currentCard().tiles.length )
       You may skip a card, but you must draw both lines or neither.</p>
   </div>
 
-    <div class="board"
-      :style="{ aspectRatio: `${boardHeaderWidth} / ${boardHeaderHeight}` }"
-    >
+  <div class="card-container">
+  <GridBaseComponent :grid-base="currentCard" />
+</div>
 
-    <CardComponent 
-    :currentCard="currentCard" 
-    :boardHeaderWidth="boardHeaderWidth" 
-    :boardHeaderHeight="boardHeaderHeight" />
+<div>
+  <br>
+</div>
 
-
-    <svg class="current-card" :viewBox="`0 0 ${boardHeaderWidth} ${boardHeaderHeight}`"
-      preserveAspectRatio="none" aria-hidden="true">
-    <rect
-        :x="0.1 * boardHeaderHeight"
-        :y="0.1 * boardHeaderHeight"
-        :width="0.8 * boardHeaderHeight"
-        :height="0.8 * boardHeaderHeight"
-        fill="lightblue"
-    />  
-      <line
-        v-for="(edge, index) in currentCard.stateGraph.edges()"
-        :key="index"
-        :x1="currentCard.edgeToLine(edge).x1 + 0.5"
-        :y1="currentCard.edgeToLine(edge).y1 + 0.5"
-        :x2="currentCard.edgeToLine(edge).x2 + 0.5"
-        :y2="currentCard.edgeToLine(edge).y2 + 0.5"
-        stroke="white"
-        stroke-width="0.04"
-      /> 
-      <circle v-for="(cell, index) in currentCard.tiles.flat()"
-        :key="`${index}`"
-        :cx="(cell.col + 0.5)"
-        :cy="(cell.row + 0.5)"
-        :r="0.01 * boardHeaderHeight"
-        fill="white"
-      />
-    </svg>
-    </div>
-  
-  <BoardComponent 
-    :playerBoard="playerBoard"
-    :numberOfCols="numberOfCols"
-    :numberOfRows="numberOfRows"
-    :celestialBodies="celestialBodies"
-  />
+<div class="board-container">
+  <GridBaseComponent :grid-base="playerBoard" 
+  @cellClickedEvent="playerBoard.handleCellClick($event.row, $event.col)" />
+</div>
 
   <footer>
     <br>
@@ -84,4 +52,12 @@ console.log("current card" + game.currentCard().tiles.length )
 
 
 <style scoped>
+.card-container {
+  width: min(100%, 16rem);
+  height: min(100%, 16rem);
+}
+
+.board-container {
+  width: min(100%, 60rem);
+} 
 </style>

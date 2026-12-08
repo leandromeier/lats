@@ -1,5 +1,5 @@
 import Graph from 'graphology';
-import CelestialBody from './CelestialBody.js'
+import Tile from './tiles.js'
 import Card from './Card.js'
 
 export default class SuperCard extends Card {
@@ -15,7 +15,7 @@ export default class SuperCard extends Card {
     // or maybe also number them 00, 01, ... 33 (rc for row r, column c)
     setUpCard() {
         this.tiles = new Array(this.numberOfRows).fill(null).map(() =>
-            new Array(this.numberOfCols).fill(null).map(() => new CelestialBody('star', this)))
+            new Array(this.numberOfCols).fill(null).map(() => new Tile('star', this)))
     }
 
     setUpGraph(cardContent) {

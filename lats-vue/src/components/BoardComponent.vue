@@ -1,10 +1,16 @@
 <script setup>
-defineProps({
-  playerBoard: Object,
-  numberOfCols: Number,
-  numberOfRows: Number,
-  celestialBodies: Array
+import GridBaseComponent from './GridBaseComponent.vue'
+
+const props = defineProps({
+  playerBoard: {
+    type: Object,
+    required: true
+  }
 })
+
+function handleCellClick(row, col) {
+  props.playerBoard.handleCellClick(row, col)
+}
 
 
 function cellPosition(row, col, numCols, numRows) {
@@ -16,45 +22,11 @@ function cellPosition(row, col, numCols, numRows) {
 </script>
 
 <template>
-  <div
-    class="board"
-    :style="{ aspectRatio: `${numberOfCols} / ${numberOfRows}` }"
-  >
-    <svg
-      class="boardart"
-      :viewBox="`0 0  ${numberOfCols} ${numberOfRows}`"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <rect
-        :width="numberOfCols"
-        :height="numberOfRows"
-        fill="darkblue"
-      />
-      <line
-        v-for="(edge, index) in playerBoard.stateGraph.edges()"
-        :key="index"
-        :x1="playerBoard.edgeToLine(edge).x1 + 0.5"
-        :y1="playerBoard.edgeToLine(edge).y1 + 0.5"
-        :x2="playerBoard.edgeToLine(edge).x2 + 0.5"
-        :y2="playerBoard.edgeToLine(edge).y2 + 0.5"
-        stroke="white"
-        stroke-width="0.04"
-      /> 
-    </svg>
-    <template v-for="(row, rowIndex) in celestialBodies" :key="rowIndex">
-      <button
-        v-for="(cell, colIndex) in row"
-        :key="colIndex"
-        :class="`celestial-body ${cell.type}`"
-        type="button"
-        :style="cellPosition(rowIndex, colIndex, numberOfCols, numberOfRows)"
-        :aria-label="`Select cell at row ${rowIndex + 1}, column ${colIndex + 1}`"
-        @click="playerBoard.handleCellClick(rowIndex, colIndex, cell.type)"
-      >
-      </button>
-    </template>
-  </div>
+  <GridBaseComponent
+    :grid-base="playerBoard"
+    @cell-click="handleCellClick"
+  />
+
 </template>
 
 <style scoped>

@@ -1,8 +1,8 @@
 import Graph from 'graphology';
-import CelestialBody from './CelestialBody.js'
-import GridGraph from './GridGraph.js'
+import Tile from './tiles.js'
+import GridBase from './GridBase.js'
 
-export default class Card extends GridGraph {
+export default class Card extends GridBase {
 
     constructor(numberOfRows = 4, numberOfCols = 4) {
         super(numberOfRows, numberOfCols)
@@ -11,6 +11,6 @@ export default class Card extends GridGraph {
     setUpCard() {
         super.setUpGrid()
         //     this.tiles = new Array(this.numberOfRows).fill(null).map(() =>
-        //         new Array(this.numberOfCols).fill(null).map(() => new CelestialBody('star', this)))
+        //         new Array(this.numberOfCols).fill(null).map(() => new Tile('star', this)))
     }
 }

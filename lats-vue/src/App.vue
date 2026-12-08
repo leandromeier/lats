@@ -7,7 +7,7 @@ html,
 body {
   margin: 0;
   min-height: 100vh;
-  background: #05015e;
+  background: #000033;
   color: white;
   padding: 1em;
 }
@@ -46,7 +46,7 @@ button.navigation-button:active {
   display: flex;
   gap: 1rem;
   padding: 1rem 2rem;
-  background: #2c3e50;
+  background: #00001a;
 }
 .nav-link {
   color: white;

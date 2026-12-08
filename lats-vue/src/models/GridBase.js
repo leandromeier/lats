@@ -1,6 +1,6 @@
 import Graph from 'graphology';
-import CelestialBody from './CelestialBody.js'
-export default class GridGraph {
+import Tile from './tiles.js'
+export default class GridBase {
 
     constructor(numberOfRows, numberOfCols) {
         this.padding = 4
@@ -20,7 +20,7 @@ export default class GridGraph {
             gapsAndPlanets: An array of objects representing the gaps (no star) and planets on the board. */
     setUpGrid(gapsAndPlanets = []) {
         this.tiles = new Array(this.numberOfRows).fill(null).map(() =>
-            new Array(this.numberOfCols).fill(null).map(() => new CelestialBody('star', this))
+            new Array(this.numberOfCols).fill(null).map(() => new Tile('star', this))
         )
         for (let row = 0; row < this.numberOfRows; row++) {
             for (let col = 0; col < this.numberOfCols; col++) {
