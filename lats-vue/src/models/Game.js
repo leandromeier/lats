@@ -1,6 +1,7 @@
-import Board from './Board.js'
 import Card from './Card.js'
-import SuperCard from './SuperCard.js'
+import CardDeck from './CardDeck.js'
+import SuperCard from './EffectCard.js'
+import Board from './Board.js'
 
 export default class Game {
 
@@ -8,7 +9,7 @@ export default class Game {
         // eventually, the game will have several boards
         this.boards = new Array(numberOfPlayers).fill(null).map(() => new Board())
         this.currentRound = 0
-        this.cards = new Array(18).fill(null).map(() => new Card())
+        this.deck = new CardDeck()
         this.setUpGame()
     }
 
@@ -18,11 +19,12 @@ export default class Game {
             board.setUpBoard()
             board.setUpGraph(["(0:0);(0:1)", "(4:2);(3:1)"])
         })
-        this.cards.forEach(card => {
-            card.setUpCard()
-            card.setUpGraph(["(0:0);(0:1)", "(0:1);(1:1)"])
-        })
-        this.cards.push(new SuperCard())
+
+        // this.cards.forEach(card => {
+        //     card.setUpCard()
+        //     card.setUpGraph(["(0:0);(0:1)", "(0:1);(1:1)"])
+        // })
+        // this.cards.push(new SuperCard())
         // eventually, we will set up the cards with different content
         // and we will also set up the boards with different content
         // ...
@@ -46,9 +48,10 @@ export default class Game {
         // makes the boards "smaller" 
     }
 
-    currentCard() {
-        return this.cards[0]
+    fetchCurrentCard() {
+        return this.deck.getCurrentCard(this.currentRound)
     }
+
 
 
 

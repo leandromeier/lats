@@ -26,13 +26,13 @@ function cellPosition(row, col, numCols, numRows) {
     <svg
       class="gridart"
       :viewBox="`0 0 ${gridBase.numberOfCols} ${gridBase.numberOfRows}`"
-      preserveAspectRatio="none"
+      preserveAspectRatio="none" 
       aria-hidden="true"
     >
       <rect
+        class="gridbase-rect"
         :width="gridBase.numberOfCols"
         :height="gridBase.numberOfRows"
-        fill="#00004c"
       />
       <line
       v-for="edge in gridBase.stateGraph.edges()"
@@ -43,7 +43,7 @@ function cellPosition(row, col, numCols, numRows) {
       :y2="gridBase.edgeToLine(edge).y2 + 0.5"
       stroke="white"
       stroke-width="0.04"
-    />
+      />
     </svg>
     <template v-for="(row, rowIndex) in gridBase.tiles" :key="rowIndex">
       <button
@@ -66,6 +66,8 @@ function cellPosition(row, col, numCols, numRows) {
   inset: 0;
   width: 100%;
   height: 100%;
+  border: 0.1em solid white;
+  border-radius: 1em;
 }
 
 .grid-background {
@@ -76,7 +78,10 @@ function cellPosition(row, col, numCols, numRows) {
   position: relative;
 }
 
-
+.gridbase-rect {
+  fill:#00004c;
+  rx: 0.1;
+}
 .celestial-body {
   width: 0.8em;
   height: 0.8em;

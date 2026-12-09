@@ -2,9 +2,7 @@
 import { ref, onMounted, onUnmounted, computed, reactive } from 'vue'  
 import { useRouter } from 'vue-router'              
 import Game from '../models/Game.js'
-import BoardComponent from './BoardComponent.vue'
 import GridBaseComponent from './GridBaseComponent.vue'
-import GridBase from '@/models/GridBase.js'
 
 const router = useRouter()        
 
@@ -15,9 +13,9 @@ const playerBoard = boards[0] // default, but needs to be adapted in time
 // const numberOfRows = boards[0].tiles.length
 const boardHeaderHeight = 0.4 * boards[0].tiles.length
 const boardHeaderWidth = boardHeaderHeight * 1.5
-const currentCard = computed(() => game.currentCard())
+const currentCard = computed(() => game.fetchCurrentCard())
 
-console.log("current card" + game.currentCard().tiles.length )
+// console.log("current card" + game.deck.getCurrentCard().tiles.length )
 
 </script>
 
@@ -32,12 +30,9 @@ console.log("current card" + game.currentCard().tiles.length )
   </div>
 
   <div class="card-container">
-  <GridBaseComponent :grid-base="currentCard" />
-</div>
-
-<div>
+  <GridBaseComponent v-if="currentCard" :grid-base="currentCard" />
+  </div>
   <br>
-</div>
 
 <div class="board-container">
   <GridBaseComponent :grid-base="playerBoard" 

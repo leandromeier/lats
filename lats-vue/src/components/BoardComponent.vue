@@ -12,13 +12,6 @@ function handleCellClick(row, col) {
   props.playerBoard.handleCellClick(row, col)
 }
 
-
-function cellPosition(row, col, numCols, numRows) {
-  return {
-    left: `${((col + 0.5) / numCols) * 100}%`,
-    top: `${((row + 0.5) / numRows) * 100}%`
-  }
-}
 </script>
 
 <template>

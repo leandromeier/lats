@@ -8,16 +8,9 @@ const props = defineProps({
   }
 })
 
-function cellPosition(row, col, numCols, numRows) {
-  return {
-    left: `${((col + 0.5) / numCols) * 100}%`,
-    top: `${((row + 0.5) / numRows) * 100}%`
-  }
-}
 </script>
 
 <template>
-
   <GridBaseComponent
     :grid-base="cardBoard"
   />

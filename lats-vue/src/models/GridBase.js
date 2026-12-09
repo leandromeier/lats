@@ -3,17 +3,17 @@ import Tile from './tiles.js'
 export default class GridBase {
 
     constructor(numberOfRows, numberOfCols) {
+        // todo: this needs to be moved to the grid component
         this.padding = 4
         this.tileWidth = 5
         this.tileHeight = 5
+        // til here
         this.numberOfRows = numberOfRows
         this.numberOfCols = numberOfCols
         this.stateGraph = new Graph({ type: 'undirected' })
     }
 
-    // eventually, we will pass the encoded board (e.g. as a string) to this
-    // to allow different variations of the board 
-
+    // todo: move to Board.js
     /* Fills the grid with celestial bodies, according to the provided gaps and planets 
         each celestial body remembers its position in the grid.
         Parameters:
