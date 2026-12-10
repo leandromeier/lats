@@ -9,13 +9,12 @@ const router = useRouter()
 const game = reactive(new Game())
 const boards = game.boards
 const playerBoard = boards[0] // default, but needs to be adapted in time
-// const numberOfCols = boards[0].tiles[0].length
-// const numberOfRows = boards[0].tiles.length
 const boardHeaderHeight = 0.4 * boards[0].tiles.length
 const boardHeaderWidth = boardHeaderHeight * 1.5
+
+onMounted(() => game.init())
 const currentCard = computed(() => game.fetchCurrentCard())
 
-// console.log("current card" + game.deck.getCurrentCard().tiles.length )
 
 </script>
 

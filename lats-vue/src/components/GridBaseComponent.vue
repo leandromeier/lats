@@ -8,8 +8,21 @@ const props = defineProps({
   viewBoxWidth: {
     type: Number,
     default: 10
+  },
+  padding: {
+    type: Number,
+    default: 4
+  },
+  tileWidth: {
+    type: Number,
+    default: 5
+  },
+  tileHeight: {
+    type: Number,
+    default: 5
   }
 })
+
 function cellPosition(row, col, numCols, numRows) {
   return {
     left: `${((col + 0.5) / numCols) * 100}%`,

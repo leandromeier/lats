@@ -41,61 +41,6 @@ const props = defineProps({
   border: 0;
   background: transparent;
   overflow: visible;
-  cursor: pointer;
 }
 
-.star {
-  transition: transform 0.15s ease;
-}
-
-.star:hover {
-  transform: translate(-50%, -50%) scale(1.5);
-}
-
-.star::before {
-  content: '';
-  position: absolute;
-  inset: -0.3em;
-  background: white;
-  clip-path: polygon(
-    50% 0, 56% 42%, 85% 15%, 58% 44%,
-    100% 50%, 58% 56%, 85% 85%, 56% 58%,
-    50% 100%, 44% 58%, 15% 85%, 42% 56%,
-    0 50%, 42% 44%, 15% 15%, 44% 42%
-  );
-}
-
-.star::after {
-  content: '';
-  position: absolute;
-  inset: 0.05em;
-  border-radius: 50%;
-  background: white;
-}
-
-.planet {
-  font-size: 1.5em;
-}
-
-/* planet body */
-.planet::before {
-  content: '';
-  position: absolute;
-  inset: 0.15em;
-  border-radius: 50%;
-  background: #e8d5b0;
-}
-
-/* ring, drawn over the body */
-.planet::after {
-  content: '';
-  position: absolute;
-  left: -0.25em;
-  right: -0.25em;
-  top: 0.35em;
-  bottom: 0.35em;
-  border: 0.107em solid #e8d5b0;
-  border-radius: 50%;
-  transform: rotate(-20deg);
-}
 </style>

@@ -2,23 +2,19 @@ import Graph from 'graphology';
 import Tile from './tiles.js'
 export default class GridBase {
 
-    constructor(numberOfRows, numberOfCols) {
-        // todo: this needs to be moved to the grid component
-        this.padding = 4
-        this.tileWidth = 5
-        this.tileHeight = 5
-        // til here
+    constructor(numberOfRows, numberOfCols, graphEdges = []) {
         this.numberOfRows = numberOfRows
         this.numberOfCols = numberOfCols
+        this.tiles = []
         this.stateGraph = new Graph({ type: 'undirected' })
+        this.setUp(graphEdges)
     }
 
-    // todo: move to Board.js
     /* Fills the grid with celestial bodies, according to the provided gaps and planets 
         each celestial body remembers its position in the grid.
         Parameters:
             gapsAndPlanets: An array of objects representing the gaps (no star) and planets on the board. */
-    setUpGrid(gapsAndPlanets = []) {
+    setUp(graphEdges) {
         this.tiles = new Array(this.numberOfRows).fill(null).map(() =>
             new Array(this.numberOfCols).fill(null).map(() => new Tile('star', this))
         )
@@ -28,8 +24,8 @@ export default class GridBase {
                 this.tiles[row][col].col = col
             }
         }
+        this.setUpGraph(graphEdges)
     }
-
     /* Set up the graph underlying, in order to track edges and easily evaluate 
     in the end. The graph is initialized with nodes for each tile in the grid 
     and certain edges based on the card content. 
@@ -43,7 +39,7 @@ export default class GridBase {
             }
         }
         cardContent.forEach((pair) => {
-            const [start, end] = pair.split(';')
+            const [start, end] = pair.split(';').map(s => s.trim())
             this.stateGraph.addEdge(start, end)
         })
     }

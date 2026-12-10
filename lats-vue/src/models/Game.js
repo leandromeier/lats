@@ -9,25 +9,24 @@ export default class Game {
         // eventually, the game will have several boards
         this.boards = new Array(numberOfPlayers).fill(null).map(() => new Board())
         this.currentRound = 0
+        // this.testCard = new Card(4, 4, ["(3:3);(3:1)", "(2:1);(1:1)"])
         this.deck = new CardDeck()
-        this.setUpGame()
     }
 
-    setUpGame() {
-        // set up the board(s)
-        this.boards.forEach(board => {
-            board.setUpBoard()
-            board.setUpGraph(["(0:0);(0:1)", "(4:2);(3:1)"])
-        })
+    // setUpGame() {
 
-        // this.cards.forEach(card => {
-        //     card.setUpCard()
-        //     card.setUpGraph(["(0:0);(0:1)", "(0:1);(1:1)"])
-        // })
-        // this.cards.push(new SuperCard())
-        // eventually, we will set up the cards with different content
-        // and we will also set up the boards with different content
-        // ...
+    //     // this.cards.forEach(card => {
+    //     //     card.setUpCard()
+    //     //     card.setUpGraph(["(0:0);(0:1)", "(0:1);(1:1)"])
+    //     // })
+    //     // this.cards.push(new SuperCard())
+    //     // eventually, we will set up the cards with different content
+    //     // and we will also set up the boards with different content
+    //     // ...
+    // }
+
+    async init() {
+        await this.deck.init()
         this.playRound()
     }
 
