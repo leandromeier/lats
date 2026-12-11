@@ -1,46 +1,48 @@
-import Card from './Card.js'
 import CardDeck from './CardDeck.js'
-import SuperCard from './EffectCard.js'
 import Board from './Board.js'
+import RuleChecker from './RuleChecker.js'
 
 export default class Game {
 
     constructor(numberOfPlayers = 1) {
         // eventually, the game will have several boards
         this.boards = new Array(numberOfPlayers).fill(null).map(() => new Board())
-        this.currentRound = 0
         // this.testCard = new Card(4, 4, ["(3:3);(3:1)", "(2:1);(1:1)"])
         this.deck = new CardDeck()
+        this.ruleChecker = new RuleChecker()
+        this.currentRound = {
+            number: 0,
+            card: null,
+        }
     }
 
-    // setUpGame() {
-
-    //     // this.cards.forEach(card => {
-    //     //     card.setUpCard()
-    //     //     card.setUpGraph(["(0:0);(0:1)", "(0:1);(1:1)"])
-    //     // })
-    //     // this.cards.push(new SuperCard())
-    //     // eventually, we will set up the cards with different content
-    //     // and we will also set up the boards with different content
-    //     // ...
-    // }
 
     async init() {
         await this.deck.init()
         this.playRound()
     }
 
-    playRound() {
-        if (this.currentRound >= 3) {
+    play(){
+        if (this.currentRound.number >= 3) {
             console.log("Game over")
             // TODO: implement the calculation of points 
             return
         }
-        this.currentRound += 1
+        this.playRound()
+        this.tidyUpRound()
+    }
+    
+    playRound() {
+        this.progressingDawn(this.currentRound.number)
+        this.currentRound.card = this.fetchCurrentCard(this.currentRound.number)
         // fetch 6 random cards
         // let the players play
-        // finally, at the end
-        this.progressingDawn()
+    }
+
+    
+    tidyUpRound(){
+        this.currentRound.number += 1
+        this.boards.forEach(board => board.clearNewEdges())
     }
 
     progressingDawn() {
@@ -48,10 +50,11 @@ export default class Game {
     }
 
     fetchCurrentCard() {
-        return this.deck.getCurrentCard(this.currentRound)
+        return this.deck.getCurrentCard(this.currentRound.number)
     }
 
 
 
 
 }
+

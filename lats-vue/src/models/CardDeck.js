@@ -15,7 +15,7 @@ export default class CardDeck {
         this.setUpGameDeck()
     }
     /**
-     * Set up a deck of 18 (3x6) cards, with or without 
+     * Set up a playing deck of 18 (3x6) cards, with or without 
      * shooting stars, default is with.
      */
     setUpGameDeck(shootingStars = true) {
@@ -44,7 +44,7 @@ export default class CardDeck {
     }
 
     /**
-     * Import the cards from csv files.
+     * Import the cards from csv file.
      * The file contains all "normal cards"
      * additionally, there are shooting stars (3 of them).
      * Bus as they are so simple, we encode them here.

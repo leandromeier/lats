@@ -25,11 +25,17 @@ const currentCard = computed(() => game.fetchCurrentCard())
     <p>Current round: {{ game.currentRound }}</p>
     <p>Draw the displayed figure. You may rotate, but not mirror it. Click a star to select it, 
       and click a neighboring star to draw a line. Click a selected star to deselect it. 
-      You may skip a card, but you must draw both lines or neither.</p>
+      You may skip a card, but you must draw both lines or neither.
+      Once you have drawn the figure, click the "check" button.</p>
   </div>
 
   <div class="card-container">
   <GridBaseComponent v-if="currentCard" :grid-base="currentCard" />
+  <br>
+  <button class="navigation-button"
+  @click="game.ruleChecker.checkDrawing()">  
+    Check validity
+  </button>
   </div>
   <br>
 
