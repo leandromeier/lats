@@ -1,5 +1,5 @@
 import Graph from 'graphology';
-import Tile from './tiles.js'
+import Tile from './Tile.js'
 import Card from './Card.js'
 
 export default class EffectCard extends Card {

@@ -1,12 +1,15 @@
-import Graph from 'graphology';
-import Tile from './tiles.js'
+import StarGraph from './StarGraph.js';
+// import Translator from './Translator.js';
+// import Graph from 'graphology';
+import Tile from './Tile.js'
 export default class GridBase {
 
     constructor(numberOfRows, numberOfCols, graphEdges = []) {
         this.numberOfRows = numberOfRows
         this.numberOfCols = numberOfCols
         this.tiles = []
-        this.stateGraph = new Graph({ type: 'undirected' })
+        this.stateGraph = new StarGraph()
+        // this.Translator = new Translator()
         this.setUp(graphEdges)
     }
 
@@ -74,6 +77,14 @@ export default class GridBase {
             return this.tiles[row][column]
         }
     }
+
+    allEdges() {
+        return this.stateGraph.edges().map(edge => ({
+            from: this.stateGraph.source(edge),
+            to: this.stateGraph.target(edge)
+        }))
+    }
+
 
     /* The graph's nodes are represented as strings in the format "(row:column)". 
     These two methods convert between that string representation and a tuple of numbers. */

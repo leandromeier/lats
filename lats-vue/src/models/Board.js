@@ -8,6 +8,7 @@ export default class Board extends GridBase {
         this.edgeCounter = 0
         this.setUpBoard()
         this.newEdges = []
+        this.graphVersion = 0
     }
 
 
@@ -33,8 +34,10 @@ export default class Board extends GridBase {
         } else if (this.firstStar.isNeighborOf(secondStar)) {
             try {
                 this.stateGraph.addEdge(this.fromTupleToId(this.firstStar.row, this.firstStar.col), this.fromTupleToId(rowIndex, colIndex))
+                this.graphVersion++
                 // we save the new edges, to check validity
                 this.newEdges.push({ from: this.fromTupleToId(this.firstStar.row, this.firstStar.col), to: this.fromTupleToId(rowIndex, colIndex) })
+                console.log('New edges:', this.newEdges.length)
                 this.edgeCounter++
             } catch (error) {
                 alert('You cannot connect the same stars twice. Choose another pair of stars.')
@@ -44,7 +47,7 @@ export default class Board extends GridBase {
             alert('You can only connect neighboring stars.')
         }
     }
-    
+
     /** At the end of every round, we clear the new edges, and also if the
      * new edges were not valid.
      */
@@ -55,6 +58,7 @@ export default class Board extends GridBase {
                 this.stateGraph.dropEdge(edge.from, edge.to)
             }
         })
+        this.graphVersion++
         this.newEdges = []
     }
 }

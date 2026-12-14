@@ -11,7 +11,7 @@ export default class Game {
         this.deck = new CardDeck()
         this.ruleChecker = new RuleChecker()
         this.currentRound = {
-            number: 0,
+            number: 1,
             card: null,
         }
     }
@@ -22,7 +22,7 @@ export default class Game {
         this.playRound()
     }
 
-    play(){
+    play() {
         if (this.currentRound.number >= 3) {
             console.log("Game over")
             // TODO: implement the calculation of points 
@@ -31,7 +31,7 @@ export default class Game {
         this.playRound()
         this.tidyUpRound()
     }
-    
+
     playRound() {
         this.progressingDawn(this.currentRound.number)
         this.currentRound.card = this.fetchCurrentCard(this.currentRound.number)
@@ -39,8 +39,8 @@ export default class Game {
         // let the players play
     }
 
-    
-    tidyUpRound(){
+
+    tidyUpRound() {
         this.currentRound.number += 1
         this.boards.forEach(board => board.clearNewEdges())
     }

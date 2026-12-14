@@ -11,6 +11,7 @@ const boards = game.boards
 const playerBoard = boards[0] // default, but needs to be adapted in time
 const boardHeaderHeight = 0.4 * boards[0].tiles.length
 const boardHeaderWidth = boardHeaderHeight * 1.5
+const ruleChecker = game.ruleChecker
 
 onMounted(() => game.init())
 const currentCard = computed(() => game.fetchCurrentCard())
@@ -22,18 +23,23 @@ const currentCard = computed(() => game.fetchCurrentCard())
   <h1>Current Game</h1>
   <div class="game-info">
     <p>Number of players: {{ game.boards.length }}</p>
-    <p>Current round: {{ game.currentRound }}</p>
+    <p>Current round: {{ game.currentRound.number }}</p>
     <p>Draw the displayed figure. You may rotate, but not mirror it. Click a star to select it, 
       and click a neighboring star to draw a line. Click a selected star to deselect it. 
       You may skip a card, but you must draw both lines or neither.
-      Once you have drawn the figure, click the "check" button.</p>
+      Once you have drawn the figure, click the "check" button.
+      <br>
+      <!-- Current edges: {{ currentCard.allEdges()}} -->
+      <br>
+      <!-- number of rows: {{ currentCard.numberOfRows }} -->
+    </p>
   </div>
 
   <div class="card-container">
   <GridBaseComponent v-if="currentCard" :grid-base="currentCard" />
   <br>
   <button class="navigation-button"
-  @click="game.ruleChecker.checkDrawing()">  
+  @click="game.ruleChecker.checkDrawingValidity(playerBoard, currentCard)">  
     Check validity
   </button>
   </div>
