@@ -3,105 +3,84 @@ import StarGraph from './StarGraph.js'
 export default class RuleChecker {
 
     constructor() {
-        this.minimalNewGraph = new StarGraph()
-        this.minimalCardGraph = new StarGraph()
-        // Initialize the rule checker
+        // this.minimalNewGraph = new StarGraph()
+        // this.minimalCardGraph = new StarGraph()
     }
 
-    checkDrawingValidity(board, card) {
-        // The very first thing to check is whether they have the same number of edges
-        // or whether the user drew too many edges (more than 3)
-        if ((board.newEdges.length != card.stateGraph.edges().length) || (board.newEdges.length > 3)) {
+    /** Verify whether the newest drawing (newEdges) is valid, i.e. 
+     * a rotation of the drawing displayed on the card (cardEdges)
+     * Input: board - the board  */
+    checkDrawingValidity(drawingGraph, cardGraph) {
+        // The first thing we check is whether they have the same number of edges or whether the user drew too many edges (more than 3)
+        if ((drawingGraph.edges().length != cardGraph.edges().length) || (drawingGraph.edges().length > 3)) {
             // return false
         }
-        // this.minimalCardGraph = this.minimalCardGraph.minimalSubGraph(card.stateGraph.edges())
-        card.stateGraph.edges().forEach(edge => {
-            console.log('Card edge:', edge, 'from:', card.stateGraph.source(edge), 'to:', card.stateGraph.target(edge))
-            console.log('Card edge:', edge, 'from:', edge.from)
-        })
-        // const boardNewEdges = board.newEdges.map(edge => this.fromTupleToId(edge.from[0], edge.from[1]) + ';' + this.fromTupleToId(edge.to[0], edge.to[1]))
-        // this.minimalNewGraph = this.minimalNewGraph.minimalSubGraph(board.newEdges)
+        // we save the minimal subgraphs for later
+        const minimalNewGraph = drawingGraph.minimalSubGraph(drawingGraph.edges())
+        const minimalCardGraph = cardGraph.minimalSubGraph(cardGraph.edges())
+        this.checkOuterShape(minimalNewGraph, minimalCardGraph)
+        // console.log("outer shapes match")
+        // this.checkInnerShape(minimalNewGraph, minimalCardGraph)
+        // }
     }
-    //     newEdges.forEach(edge => {
-    //         // plan:
-    //         // 1. create a graph from both sets of edges
-    //         // 2. extract height and width of both minimal subgraphs
-    //         // 3. if they are the same, we can check whether the inner shape is the same 
-    //         // outershape draws the smallest rectancle containing the figures and compares the dimensions
-    //         // if they differ, it is autimatically invalid
-    //         if (this.checkOuterShape(newEdges, cardEdges)) {
-    //             // otherwise, we try to find a rotation of the new edges that matches the card
-    //             this.checkInnerShape(newEdges, cardEdges)
-    //             console.log("checking inner shapes")
-    //         }
-    //         return false
-    //     })
-    // }
 
-    // /** We construct the rectangle by taking min and max of both the 
-    //  * range of x- and y-coordinates that occur in the nodes
-    //  */
-    checkOuterShape(newEdges, cardEdges) {
+    /** We construct the rectangle by taking min and max of both the 
+     * range of x- and y-coordinates that occur in the nodes.
+     * Then we call the inner shape check, depending on whether the outer shapes 
+     * are aligned or not, and depending on whether they form a square or not. */
+    checkOuterShape(newGraph, cardGraph) {
         // Extract the width and height of the minimal subgraphs
-        const [wNew, hNew] = this.minimalNewGraph.minimalWidthAndHeight()
-        const [wCard, hCard] = this.minimalCardGraph.minimalWidthAndHeight()
-        if (wNew == wCard) {
-            if (hNew == hCard) {
-                return true
-                console.log("outer shapes match")
+        const [wNew, hNew] = [newGraph.minimalWidth(), newGraph.minimalHeight()]
+        const [wCard, hCard] = [cardGraph.minimalWidth(), cardGraph.minimalHeight()]
+        console.log('New graph width:', wNew, 'height:', hNew)
+        console.log('Card graph width:', wCard, 'height:', hCard)
+        if ((wNew == wCard) && (hNew == hCard)) {
+            if (wNew == hNew) {
+                // both are squares
+                this.checkInnerShapeSquare(newGraph, cardGraph)
             }
-        }
-        if (wNew == hCard) {
-            if (hNew == wCard) {
-                return true
-                console.log("outer shapes match")
+            else {
+                // both are not square, but aligned
+                this.checkInnerShapeRectangle(true, newGraph, cardGraph)
             }
+        } else if ((wNew == hCard) && (hNew == wCard)) {
+            this.checkInnerShapeRectangle(false, newGraph, cardGraph)
         }
-        return false
     }
 
-    // extractRectangle(edges) {
-    //     let nodes = new Set()
-    //     edges.forEach(edge => {
-    //         nodes.add(this.fromIdToTuple(edge.from))
-    //         nodes.add(this.fromIdToTuple(edge.to))
-    //     })
-    //     let minX = Infinity
-    //     let minY = Infinity
-    //     let maxX = -1
-    //     let maxY = -1
-    //     nodes.forEach(node => {
-    //         // the first coordinate is the y-coordinate (vertical direction)
-    //         minY = Math.min(minY, node[0])
-    //         maxY = Math.max(maxY, node[0])
-    //         minX = Math.min(minX, node[1])
-    //         maxX = Math.max(maxX, node[1])
-    //     }
-    //     )
-    //     return [maxX - minX, maxY - minY]
-    //     // return [[minX, minY], [minX, maxY], [maxX, minY], [maxX, maxY]]
-    // }
+    checkInnerShapeSquare(newGraph, cardGraph) {
+        newGraph = newGraph.shiftToOrigin()
+        cardGraph = cardGraph.shiftToOrigin()
+        if (newGraph == cardGraph) {
+            console.log("equal")
+            // console.log('New graph edges:', newGraph.edges().map(edge => [newGraph.source(edge), newGraph.target(edge)]))
+            // console.log('Card graph edges:', cardGraph.edges().map(edge => [cardGraph.source(edge), cardGraph.target(edge)]))
+        }
+        else {
+            console.log("not equal")
+        }
+    }
+    // TODO: somehow it seems that the same graph (different instances but same edges and notes)
+    // is not considered equal. Need to check and fix this, 
 
-    // checkInnerShape(newEdges, cardEdges) {
-    //     // this.minimalNewGraph = this.generateMinGraph(this.minimalNewGraph, newEdges)
-    //     // this.minimalCardGraph = this.generateMinGraph(this.minimalCardGraph, cardEdges)
-    //     return false
-    // }
-
-    // // generateMinGraph(graph, edges) {
-    // //     edges.forEach(edge)
-
-    // // }
+    checkInnerShapeRectangle(aligned, newGraph, cardGraph) {
+        newGraph = newGraph.shiftToOrigin()
+        cardGraph = cardGraph.shiftToOrigin()
+        if (newGraph == cardGraph) {
+            console.log("equal")
+        }
+        else {
+            console.log("not equal")
+        }
+        console.log('New graph edges:', newGraph.edges().map(edge => [newGraph.source(edge), newGraph.target(edge)]))
+        console.log('Card graph edges:', cardGraph.edges().map(edge => [cardGraph.source(edge), cardGraph.target(edge)]))
+    }
 
 
 
     /* The graph's nodes are represented as strings in the format "(row:column)". 
     These two methods convert between that string representation and a tuple of numbers. */
-    fromTupleToId = (r, c) => `(${r}:${c})`
-    fromIdToTuple = (id) => id.slice(1, -1).split(':').map(Number)
-
-    // other functions that we will need probably are checking 
-    // whether one of the effect cards is met (after every drawing)
-    // and whether shooting stars are not touching anything else
+    // fromTupleToId = (r, c) => `(${r}:${c})`
+    // fromIdToTuple = (id) => id.slice(1, -1).split(':').map(Number)
 
 }

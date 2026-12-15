@@ -1,12 +1,13 @@
 import GridBase from './GridBase.js'
+import StarGraph from './StarGraph.js'
 
 export default class Board extends GridBase {
 
     constructor(numberOfRows = 11, numberOfCols = 10, graphEdges = ["(0:0);(0:1)", "(4:2);(3:1)"]) {
         super(numberOfRows, numberOfCols, graphEdges)
         this.firstStar = null
-        this.edgeCounter = 0
         this.setUpBoard()
+        this.drawingGraph = new StarGraph()
         this.newEdges = []
         this.graphVersion = 0
     }
@@ -33,13 +34,21 @@ export default class Board extends GridBase {
             this.firstStar = null
         } else if (this.firstStar.isNeighborOf(secondStar)) {
             try {
-                this.stateGraph.addEdge(this.fromTupleToId(this.firstStar.row, this.firstStar.col), this.fromTupleToId(rowIndex, colIndex))
+                const from = this.stateGraph.fromTupleToId(this.firstStar.row, this.firstStar.col)
+                const to = this.stateGraph.fromTupleToId(rowIndex, colIndex)
+                this.stateGraph.addEdge(from, to)
                 this.graphVersion++
                 // we save the new edges, to check validity
-                this.newEdges.push({ from: this.fromTupleToId(this.firstStar.row, this.firstStar.col), to: this.fromTupleToId(rowIndex, colIndex) })
-                console.log('New edges:', this.newEdges.length)
-                this.edgeCounter++
-            } catch (error) {
+                if (!this.drawingGraph.hasNode(from)) {
+                    this.drawingGraph.addNode(from)
+                }
+                if (!this.drawingGraph.hasNode(to)) {
+                    this.drawingGraph.addNode(to)
+                }
+                this.drawingGraph.addEdge(from, to)
+                // this.newEdges.push({ from: this.fromTupleToId(this.firstStar.row, this.firstStar.col), to: this.fromTupleToId(rowIndex, colIndex) })
+                // console.log('New edges:', this.newEdges.length)
+            } catch (UsageGraphError) {
                 alert('You cannot connect the same stars twice. Choose another pair of stars.')
             }
             this.firstStar = null
@@ -53,12 +62,14 @@ export default class Board extends GridBase {
      */
     clearNewEdges() {
         // remove the new edges from the graph
-        this.newEdges.forEach(edge => {
-            if (this.stateGraph.hasEdge(edge.from, edge.to)) {
-                this.stateGraph.dropEdge(edge.from, edge.to)
-            }
-        })
+        this.drawingGraph.clearEdges()
         this.graphVersion++
-        this.newEdges = []
+
+        // this.newEdges.forEach(edge => {
+        //     if (this.stateGraph.hasEdge(edge.from, edge.to)) {
+        //         this.stateGraph.dropEdge(edge.from, edge.to)
+        //     }
+        // })
+        // this.newEdges = []
     }
 }

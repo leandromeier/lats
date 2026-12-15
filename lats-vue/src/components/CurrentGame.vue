@@ -39,7 +39,7 @@ const currentCard = computed(() => game.fetchCurrentCard())
   <GridBaseComponent v-if="currentCard" :grid-base="currentCard" />
   <br>
   <button class="navigation-button"
-  @click="game.ruleChecker.checkDrawingValidity(playerBoard, currentCard)">  
+  @click="game.ruleChecker.checkDrawingValidity(playerBoard.drawingGraph, currentCard.stateGraph)">  
     Check validity
   </button>
   </div>
